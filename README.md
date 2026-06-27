@@ -1,70 +1,63 @@
-# Getting Started with Create React App
+### Introduzione Corso Base React - Lacerba.io
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+### Cos'è React?
+React è una libreria JavaScript open source sviluppata da Meta, utilizzata per costruire interfacce utente (UI) interattive e dinamiche. Il suo approccio principale si basa sulla creazione di **componenti**: piccoli blocchi di codice riutilizzabili che, una volta combinati, formano l'intera applicazione. Grazie al *Virtual DOM*, React garantisce prestazioni elevate aggiornando solo le parti della pagina che cambiano realmente, rendendo l'esperienza di navigazione fluida e veloce.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+### 01 - Setup Locale (Windows)
+- **Node.js**: v24.13.0
+- **NPM**: v11.6.2
 
-### `npm start`
+##### Estensioni VSCode
+- **ES7+ React/Redux/React-Native snippets**: per velocizzare la scrittura dei componenti.
+- **Auto Rename Tag**: per rinominare automaticamente i tag HTML/JSX.
+- **Prettier**: per la formattazione automatica del codice.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+##### Comandi Base
+- `npx create-react-app nomeprogetto` (metodo classico).
+- `npm create vite@latest nome-progetto` (metodo moderno/consigliato).
+- `npm start`: per avviare il server di sviluppo (localhost:3000).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+### 02 - Struttura e Logica
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+##### Regole Fondamentali del JSX
+Per scrivere codice che React possa interpretare, devi seguire queste regole:
+1.  **Singolo elemento genitore**: Ogni componente deve restituire un solo nodo radice (es. un unico `<div>` o `<section>`).
+2.  **camelCase**: Gli attributi HTML si scrivono in camelCase (es. `fontSize` invece di `font-size`).
+3.  **className**: Si usa `className` al posto di `class` perché quest'ultima è una parola riservata di JavaScript.
+4.  **Chiusura tag**: Ogni elemento deve essere chiuso (tag di chiusura `<div></div>` o self-closing `<img />`).
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+##### Struttura del Progetto (Separazione delle responsabilità)
+- **`index.js`**: Punto di ingresso principale, renderizza il componente `App` nella pagina HTML.
+- **`App.js`**: Motore logico che importa i dati e assembla i componenti tramite il metodo `.map()`.
+- **`bookData.js`**: Archivio (database locale) che contiene l'array di oggetti con le informazioni dei libri.
+- **`index.css`**: Stili globali e reset del browser (`* { box-sizing: border-box; }`).
+- **`App.css`**: Stili specifici per il layout dei componenti (es. Flexbox, ombre, animazioni hover).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+##### Concetti Chiave
+- **Mapping Dinamico**: Utilizzo di `.map()` per generare liste di componenti in base ai dati, garantendo scalabilità.
+- **Gestione Immagini**: Le immagini locali vanno salvate in `public/images` e richiamate con il percorso `/images/nome.jpg`.
+- **Styling Professionale**: Separazione tra globale (`index.css`) e locale (`App.css`) per un design coerente.
 
-### `npm run eject`
+#### Template Base Esempio (React 18+)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+##### index.js
+```javascript
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App';
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
